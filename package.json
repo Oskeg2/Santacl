@@ -1,0 +1,14 @@
+{
+  "name": "santacl",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Winter edition Secret Santa Telegram Mini App and bot",
+  "main": "src/index.js",
+  "scripts": { "start": "node src/index.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "telegraf": "^4.16.3"
+  }
+}
