@@ -1,0 +1,28 @@
+databases:
+  - name: santacl-db
+    plan: free
+    databaseName: santacl
+    user: santacl
+services:
+  - type: web
+    name: santacl
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: BOT_TOKEN
+        sync: false
+      - key: BOT_USERNAME
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: santacl-db
+          property: connectionString
+      - key: WEBAPP_URL
+        sync: false
+      - key: NODE_ENV
+        value: production
